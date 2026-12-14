@@ -1,1 +1,81 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorenzo Joaquin Picache | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f131b;--card:#171d28;--text:#e8ecf4;--muted:#a3adc0;--line:#283142;--blue:#8ab4ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.65 'Schibsted Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:880px;margin:auto;padding:0 24px}
+a{color:var(--blue);transition:color .2s,background .2s,border-color .2s,transform .2s}
+a:hover{color:#c3d8ff}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0;z-index:1}
+nav a{margin-right:22px;color:var(--muted);text-decoration:none}
+header{padding:96px 0 80px}
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+header p{max-width:34em;margin-top:18px;font-size:1.15rem;color:var(--muted)}
+header a{display:inline-block;margin:28px 12px 0 0;padding:10px 20px;border:1px solid var(--blue);border-radius:8px;text-decoration:none}
+header a:hover{background:var(--blue);color:var(--bg);transform:translateY(-2px)}
+section{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+h2{font-size:1.5rem;font-weight:800;margin-bottom:18px}
+h3{font-size:1.25rem;font-weight:500}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;transition:transform .2s,border-color .2s}
+article+article{margin-top:16px}
+article:hover{transform:translateY(-4px);border-color:var(--blue)}
+article p{color:var(--muted);margin:6px 0 10px}
+footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}article:hover,header a:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a</div></nav>
+<header>
+  <div class="wrap">
+    <h1>Lorenzo Joaquin Picache</h1>
+    <p>Information Systems student at De La Salle-CSB.</p>
+    <a href="https://github.com/ZoPicache">GitHub</a>
+    <a href="enzopicache0809@gmail.com">Email me</a>
+  </div>
+</header>
+<main class="wrap">
+  <section id="about">
+    <h2>About</h2>
+    <p>Currently pursuing a degree in Bachelor Science in Information Systems in De La Salle College Of Saint Benilde, Interested in bulding Enterprise systems, Web development, systems design.  </p>
+  </section>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div>
+      <article>
+        <h3>Shortest Pathfinder: Mouse and Cheese</h3>
+        <p>Group project in Python using breadth-first search on a 16x16 maze. My part: describe it here.</p>
+        <a href="https://github.com/ZoPicache">View Pathfinder code</a>
+      </article>
+      <article>
+        <h3>Papamove</h3>
+        <p>JavaScript vehicle project with a model, controller and router. My part: describe it here.</p>
+        <a href="https://github.com/ZoPicache">View Papamove code</a>
+      </article>
+      <article>
+        <h3>DropboxFolders</h3>
+        <p>C# console application for Enterprise Programming. Add what it does.</p>
+        <a href="https://github.com/ZoPicache">View DropboxFolders code</a>
+      </article>
+    </div>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <p>Python, JavaScript, C#</p>
+  </section>
+  <section id="framework">
+    <h2>Frameworks</h2>
+    <p>ASP.NET Core, Node.js</p>
+  </section>
+</main>
+<footer class="wrap">© 2026 Lorenzo Joaquin Picache</footer>
+</body>
+</html>
