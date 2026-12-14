@@ -6,42 +6,95 @@
 <title>Lorenzo Joaquin Picache | Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f131b;--card:#171d28;--text:#e8ecf4;--muted:#a3adc0;--line:#283142;--blue:#8ab4ff}
+:root{color-scheme:dark;--bg:#0b0f17;--text:#e8ecf4;--muted:#a3adc0;--line:rgba(255,255,255,.09);--blue:#8ab4ff;--violet:#b49bff;--glass:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font:400 17px/1.65 'Schibsted Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text)}
-.wrap{max-width:880px;margin:auto;padding:0 24px}
-a{color:var(--blue);transition:color .2s,background .2s,border-color .2s,transform .2s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 440px at 85% 6%,rgba(138,180,255,.20),transparent 70%),radial-gradient(540px 440px at 4% 55%,rgba(180,155,255,.13),transparent 70%)}
+::selection{background:var(--blue);color:var(--bg)}
+.wrap{max-width:1000px;margin:auto;padding:0 28px}
+a{color:var(--blue);transition:color .2s,background .2s,border-color .2s}
 a:hover{color:#c3d8ff}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0;z-index:1}
-nav a{margin-right:22px;color:var(--muted);text-decoration:none}
-header{padding:96px 0 80px}
-h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.02;letter-spacing:-.035em;font-weight:800}
-header p{max-width:34em;margin-top:18px;font-size:1.15rem;color:var(--muted)}
-header a{display:inline-block;margin:28px 12px 0 0;padding:10px 20px;border:1px solid var(--blue);border-radius:8px;text-decoration:none}
-header a:hover{background:var(--blue);color:var(--bg);transform:translateY(-2px)}
-section{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
-h2{font-size:1.5rem;font-weight:800;margin-bottom:18px}
+nav{position:sticky;top:0;background:rgba(11,15,23,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 0;z-index:2}
+nav a{margin-right:24px;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+
+header{padding:96px 0 88px}
+header .wrap{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+h1{font-size:clamp(2.6rem,6.2vw,4.7rem);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+header p{max-width:30em;margin-top:22px;font-size:1.2rem;color:var(--muted)}
+header a{display:inline-block;margin:32px 12px 0 0;padding:11px 22px;border:1px solid var(--blue);border-radius:10px;text-decoration:none}
+header a:hover{background:var(--blue);color:var(--bg)}
+header a.primary{background:var(--blue);color:var(--bg);font-weight:500;box-shadow:0 0 24px rgba(138,180,255,.35)}
+header a.primary:hover{background:#c3d8ff;border-color:#c3d8ff}
+
+.portrait{position:relative;justify-self:center;width:min(100%,340px)}
+.portrait::before{content:"";position:absolute;inset:-20px;border-radius:36px;background:linear-gradient(135deg,var(--blue),var(--violet));filter:blur(44px);opacity:.5}
+.portrait img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;border:1px solid rgba(255,255,255,.16)}
+.portrait figcaption{position:absolute;z-index:1;left:-18px;bottom:26px;padding:8px 16px;border-radius:12px;font-size:.9rem;background:rgba(11,15,23,.6);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+
+header .goal{margin-top:64px;font-size:.95rem}
+.pipeline{display:flex;max-width:100%;margin-top:20px;list-style:none;padding:0}
+.pipeline li{position:relative;flex:1;padding-top:24px;font-size:.95rem;color:var(--text)}
+.pipeline li::before{content:"";position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 14px rgba(138,180,255,.6);animation:fill .3s ease both}
+.pipeline li:not(:last-child)::after{content:"";position:absolute;top:5px;left:18px;right:6px;height:2px;background:var(--line);transform-origin:left;animation:draw .5s ease both}
+@keyframes fill{from{background:var(--bg);box-shadow:none}to{background:var(--blue);box-shadow:0 0 14px rgba(138,180,255,.6)}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pipeline li:nth-child(1)::before{animation-delay:.5s}
+.pipeline li:nth-child(1)::after{animation-delay:.7s}
+.pipeline li:nth-child(2)::before{animation-delay:1.2s}
+.pipeline li:nth-child(2)::after{animation-delay:1.4s}
+.pipeline li:nth-child(3)::before{animation-delay:1.9s}
+.pipeline li:nth-child(3)::after{animation-delay:2.1s}
+.pipeline li:nth-child(4)::before{animation-delay:2.6s}
+
+section{display:grid;grid-template-columns:180px 1fr;column-gap:48px;padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+section>h2{grid-column:1;font-size:1.05rem;font-weight:500;color:var(--muted)}
+section>*:not(h2){grid-column:2}
+#about p{max-width:34em;font-size:1.3rem;line-height:1.55}
 h3{font-size:1.25rem;font-weight:500}
-article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;transition:transform .2s,border-color .2s}
-article+article{margin-top:16px}
-article:hover{border-color:var(--blue)}
-article p{color:var(--muted);margin:6px 0 10px}
-footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+#projects>div{display:grid;gap:20px}
+article{padding:28px;border-radius:16px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .25s,box-shadow .25s}
+article:hover{border-color:rgba(138,180,255,.55);box-shadow:0 12px 40px rgba(138,180,255,.16),inset 0 1px 0 rgba(255,255,255,.1)}
+article h3{font-size:1.5rem;letter-spacing:-.01em}
+article p{max-width:38em;margin:8px 0 0;color:var(--muted)}
+article a{font-weight:500}
+
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 18px}
-.tags li{font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}article:hover,header a:hover{transform:none}}
+.tags li{font-size:.85rem;color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px 13px}
+#contact a{font-size:1.15rem}
+footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:48px}
+  .portrait{width:min(100%,280px);justify-self:start}
+  .portrait figcaption{left:12px}
+  section{grid-template-columns:1fr}
+  section>h2{margin-bottom:14px}
+  section>*:not(h2){grid-column:1}
+  header{padding:72px 0 64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a</div></nav>
+<nav><div class="wrap"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <header>
-  <div class="wrap">
-    <h1>Lorenzo Joaquin Picache</h1>
-    <p>Information Systems student at De La Salle-CSB.</p>
-    <a href="https://github.com/ZoPicache">GitHub</a>
-    <a href="enzopicache0809@gmail.com">Email me</a>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>Lorenzo Joaquin Picache</h1>
+      <p>Information Systems student at De La Salle-CSB.</p>
+      <a href="https://github.com/ZoPicache">GitHub</a>
+      <a class="primary" href="mailto:enzopicache0809@gmail.com">Email me</a>
+    </div>
+    <figure class="portrait">
+      <img src="photo.jpg" alt="Portrait of Lorenzo Joaquin Picache">
+      <figcaption>BS Information Systems</figcaption>
+    </figure>
   </div>
 </header>
 <main class="wrap">
@@ -79,6 +132,21 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
   <section id="framework">
     <h2>Frameworks</h2>
     <p>ASP.NET Core, Node.js</p>
+  </section>
+    <section id="education">
+    <h2>Education</h2>
+    <h3>De La Salle College of Saint Benilde</h3>
+    <p>Bachelor of Science in Information Systems</p>
+    <ul class="tags">
+      <li>Enterprise Programming</li>
+      <li>Data Structures and Algorithms</li>
+      <li>IT Infrastructure</li>
+    </ul>
+  </section>
+    <section id="contact">
+    <h2>Contact</h2>
+    <p>Want to talk about a project or an opportunity? Send me an email or look through my code on GitHub.</p>
+    <p><a href="mailto:enzopicache0809@gmail.com">enzopicache0809@gmail.com</a> &nbsp; <a href="https://github.com/ZoPicache">github.com/ZoPicache</a></p>
   </section>
 </main>
 <footer class="wrap">© 2026 Lorenzo Joaquin Picache</footer>
